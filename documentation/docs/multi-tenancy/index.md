@@ -35,7 +35,7 @@ OpenClawMU extends OpenClaw with enterprise-grade multi-tenancy, allowing multip
 
 - **S3 Backend** — AWS S3, MinIO, GCS, and other S3-compatible storage.
 - **Security** — Path traversal protection in tar extraction.
-- **Metadata Tracking** — Backup history per tenant.
+- **Metadata Tracking** — Object metadata (`tenantId`, `timestamp`, `version`) on each backup; history is the object-store listing, see [Per-Tenant Backup Format](backups.md).
 
 ## Quick start
 
@@ -121,7 +121,7 @@ Each tenant's data is stored in a separate directory:
 │       │   ├── current.json        # Current period usage
 │       │   ├── {yyyy-mm}.json      # Historical usage
 │       │   └── rate-limits.json    # Rate limit state
-│       └── backups.json            # Backup metadata
+│       └── backups.json            # Reserved path; not written (see backups.md)
 ```
 
 ### Session key scoping
